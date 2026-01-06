@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mountain Trek Agency - Adventure Awaits</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1b8f3a;
+            --secondary: #0c3f1f;
+            --text-dark: #222;
+            --text-light: #666;
+            --bg-light: #f5f5f5;
+            --radius: 8px;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        .main {
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-dark);
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&h=900&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .search-bar {
+            background: white;
+            padding: 1rem;
+            border-radius: var(--radius);
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            padding: 0.8rem 2rem;
+            border: 2px solid var(--primary);
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .welcome-text h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .welcome-text p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .president-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .president-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .president-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .president-info h3 {
+            color: var(--text-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .president-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Package Cards */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .package-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .package-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .package-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .package-content {
+            padding: 1.5rem;
+        }
+
+        .package-content h3 {
+            margin-bottom: 0.8rem;
+            color: var(--text-dark);
+        }
+
+        .package-content p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .package-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* Trip Details Section */
+        .trip-details {
+            background: var(--bg-light);
+        }
+
+        .trip-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .trip-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .trip-info h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .trip-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .meta-item {
+            background: white;
+            padding: 1rem;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+
+        .meta-item strong {
+            display: block;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        /* Booking Form */
+        .booking-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Destination Gallery */
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .destination-card {
+            position: relative;
+            height: 250px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .destination-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .destination-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 2rem 1rem 1rem;
+            color: white;
+        }
+
+        .destination-overlay h3 {
+            font-size: 1.3rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--bg-light);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .testimonial-info h4 {
+            color: var(--text-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .testimonial-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .testimonial-text {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            height: 250px;
+            overflow: hidden;
+            border-radius: var(--radius);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* News & Events */
+        .events-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .event-card {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .event-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .event-content {
+            padding: 2rem;
+        }
+
+        .event-date {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-content h3 {
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .event-content p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Help Section */
+        .help-section {
+            background: var(--primary);
+            color: white;
+        }
+
+        .help-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .help-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .help-text p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .help-image {
+            width: 100%;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        /* Accreditation Logos */
+        .accreditation {
+            background: var(--bg-light);
+        }
+
+        .logos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            align-items: center;
+            justify-items: center;
+        }
+
+        .logo-box {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            width: 100%;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+        }
+
+        .logo-box img {
+            max-width: 150px;
+            max-height: 80px;
+            opacity: 0.7;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: white;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 2fr 1fr;
+            gap: 3rem;
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-text {
+            color: #aaa;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .footer-contact {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-contact p {
+            color: #aaa;
+            margin-bottom: 0.5rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .social-icon:hover {
+            background: var(--secondary);
+        }
+
+        .footer-links h3 {
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links ul li a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            background: #111;
+            padding: 2rem;
+        }
+
+        .footer-bottom-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: white;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0,0,0,0.1);
+                padding: 2rem 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .search-bar {
+                flex-direction: column;
+            }
+
+            .welcome-section,
+            .trip-content,
+            .help-content {
+                grid-template-columns: 1fr;
+            }
+
+            .event-card {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="main">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-container">
+                <div class="logo">Mountain Trek</div>
+                <nav>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#packages">Packages</a></li>
+                        <li><a href="#trips">Trips</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1>Discover Your Next Adventure</h1>
+                <p>Experience the beauty of mountains with our expert guided treks</p>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search destinations...">
+                    <input type="date">
+                    <button class="btn-primary">Search</button>
+                </div>
+                <button class="btn-secondary">Explore Now</button>
+            </div>
+        </section>
+
+        <!-- Welcome Section -->
+        <section class="container">
+            <div class="welcome-section">
+                <div class="welcome-text">
+                    <h2>Welcome to Mountain Trek</h2>
+                    <p>We are a leading trekking and adventure company dedicated to providing unforgettable experiences in the world's most beautiful mountain ranges. With over 15 years of expertise, we have guided thousands of adventurers to their dream destinations.</p>
+                    <p>Our experienced guides, commitment to safety, and passion for nature ensure that every journey with us is not just a trek, but a life-changing adventure. We specialize in customized itineraries that cater to all levels of trekkers, from beginners to seasoned mountaineers.</p>
+                    <p>Join us and discover the breathtaking beauty of nature, challenge yourself, and create memories that will last a lifetime.</p>
+                </div>
+                <div class="president-card">
+                    <div class="president-header">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop" alt="President" class="president-img">
+                        <div class="president-info">
+                            <h3>James Anderson</h3>
+                            <p>Founder & President</p>
+                        </div>
+                    </div>
+                    <p>Since establishing Mountain Trek in 2008, I have been committed to creating extraordinary adventures that connect people with nature. Our team's dedication to sustainable tourism and authentic experiences has made us a trusted name in the trekking community. I invite you to join our family of adventurers.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Package Section -->
+        <section class="container" id="packages">
+            <h2 class="section-title">Popular Trekking Packages</h2>
+            <p class="section-subtitle">Choose from our carefully curated adventure experiences</p>
+            <div class="packages-grid">
+                <div class="package-card">
+                    <img src="https://images.unsplash.com/photo-1519904981063-b0cf448d479e?w=600&h=400&fit=crop" alt="Everest Base Camp" class="package-img">
+                    <div class="package-content">
+                        <h3>Everest Base Camp Trek</h3>
+                        <p>Experience the ultimate Himalayan adventure with stunning views of the world's highest peaks.</p>
+                        <div class="package-footer">
+                            <span class="price">$1,299</span>
+                            <button class="btn-secondary">View Details</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="package-card">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop" alt="Annapurna Circuit" class="package-img">
+                    <div class="package-content">
+                        <h3>Annapurna Circuit</h3>
+                        <p>Journey through diverse landscapes and traditional villages on this classic Himalayan route.</p>
+                        <div class="package-footer">
+                            <span class="price">$999</span>
+                            <button class="btn-secondary">View Details</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="package-card">
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&h=400&fit=crop" alt="Langtang Valley" class="package-img">
+                    <div class="package-content">
+                        <h3>Langtang Valley Trek</h3>
+                        <p>Explore pristine forests, alpine meadows, and remote Tamang villages in this scenic valley.</p>
+                        <div class="package-footer">
+                            <span class="price">$799</span>
+                            <button class="btn-secondary">View Details</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="package-card">
+                    <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?w=600&h=400&fit=crop" alt="Manaslu Circuit" class="package-img">
+                    <div class="package-content">
+                        <h3>Manaslu Circuit Trek</h3>
+                        <p>Discover the remote beauty of the Manaslu region on this challenging and rewarding trek.</p>
+                        <div class="package-footer">
+                            <span class="price">$1,199</span>
+                            <button class="btn-secondary">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trip Details Section -->
+        <section class="trip-details" id="trips">
+            <div class="container">
+                <div class="trip-content">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop" alt="Trek Details" class="trip-image">
+                    <div class="trip-info">
+                        <h2>Featured Trek Overview</h2>
+                        <p>Embark on an unforgettable journey through breathtaking landscapes, experiencing local culture and natural beauty at every step. Our carefully planned itinerary ensures you get the most out of your adventure while maintaining safety and comfort.</p>
+                        <div class="trip-meta">
+                            <div class="meta-item">
+                                <strong>Duration</strong>
+                                <span>12 Days</span>
+                            </div>
+                            <div class="meta-item">
+                                <strong>Difficulty</strong>
+                                <span>Moderate</span>
+                            </div>
+                            <div class="meta-item">
+                                <strong>Max Elevation</strong>
+                                <span>5,545m</span>
+                            </div>
+                            <div class="meta-item">
+                                <strong>Best Season</strong>
+                                <span>Mar-May, Sep-Nov</span>
+                            </div>
+                        </div>
+                        <button class="btn-primary">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Form Section -->
+        <section class="container" id="contact">
+            <h2 class="section-title">Book Your Adventure</h2>
+            <p class="section-subtitle">Fill out the form below and our team will contact you shortly</p>
+            <form class="booking-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                </div>
+                <div class="form-group">
+                    <label for="package">Select Package</label>
+                    <select id="package" name="package" required>
+                        <option value="">Choose a package</option>
+                        <option value="everest">Everest Base Camp Trek</option>
+                        <option value="annapurna">Annapurna Circuit</option>
+                        <option value="langtang">Langtang Valley Trek</option>
+                        <option value="manaslu">Manaslu Circuit Trek</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="date">Preferred Start Date</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Additional Message</label>
+                    <textarea id="message" name="message" placeholder="Tell us about your requirements or questions"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Submit Booking Request</button>
+            </form>
+        </section>
+
+        <!-- Explore Destinations -->
+        <section class="container">
+            <h2 class="section-title">Explore Destinations</h2>
+            <p class="section-subtitle">Discover amazing places and unique experiences</p>
+            <div class="destination-grid">
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&h=500&fit=crop" alt="Trekking">
+                    <div class="destination-overlay">
+                        <h3>Trekking</h3>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=500&h=500&fit=crop" alt="Hiking">
+                    <div class="destination-overlay">
+                        <h3>Hiking</h3>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?w=500&h=500&fit=crop" alt="Adventure">
+                    <div class="destination-overlay">
+                        <h3>Adventure</h3>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=500&h=500&fit=crop" alt="Cultural">
+                    <div class="destination-overlay">
+                        <h3>Cultural Tours</h3>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1549366021-9f761d450615?w=500&h=500&fit=crop" alt="Wildlife">
+                    <div class="destination-overlay">
+                        <h3>Wildlife Safari</h3>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=500&h=500&fit=crop" alt="Expedition">
+                    <div class="destination-overlay">
+                        <h3>Expeditions</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <div class="container">
+                <h2 class="section-title">What Our Trekkers Say</h2>
+                <p class="section-subtitle">Real experiences from our satisfied adventurers</p>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop" alt="Sarah" class="testimonial-img">
+                            <div class="testimonial-info">
+                                <h4>Sarah Mitchell</h4>
+                                <p>November 2024</p>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">The Everest Base Camp trek was absolutely life-changing! The guides were knowledgeable and supportive throughout the journey. Every detail was perfectly planned, and the scenery was beyond words. Highly recommend Mountain Trek for anyone seeking adventure!</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop" alt="Michael" class="testimonial-img">
+                            <div class="testimonial-info">
+                                <h4>Michael Chen</h4>
+                                <p>October 2024</p>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">Outstanding experience from start to finish! The Annapurna Circuit was challenging but incredibly rewarding. Our guide was fantastic, the accommodations were comfortable, and the whole team made us feel safe and cared for. Will definitely trek with them again!</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop" alt="Emily" class="testimonial-img">
+                            <div class="testimonial-info">
+                                <h4>Emily Rodriguez</h4>
+                                <p>September 2024</p>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">As a first-time trekker, I was nervous but the Mountain Trek team put me completely at ease. The Langtang Valley trek was stunning, and the cultural experiences along the way were unforgettable. Professional, friendly, and truly passionate about what they do!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="container" id="gallery">
+            <h2 class="section-title">Photo Gallery</h2>
+            <p class="section-subtitle">Glimpses from our recent adventures</p>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop" alt="Mountain View">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1519904981063-b0cf448d479e?w=600&h=400&fit=crop" alt="Trekker">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&h=400&fit=crop" alt="Summit">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?w=600&h=400&fit=crop" alt="Landscape">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=600&h=400&fit=crop" alt="Adventure">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?w=600&h=400&fit=crop" alt="Camp">
+                </div>
+            </div>
+        </section>
+
+        <!-- News & Events Section -->
+        <section class="container" id="blog">
+            <h2 class="section-title">Latest News & Events</h2>
+            <p class="section-subtitle">Stay updated with our recent activities and upcoming events</p>
+            <div class="events-grid">
+                <div class="event-card">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop" alt="Event" class="event-img">
+                    <div class="event-content">
+                        <p class="event-date">December 8, 2024</p>
+                        <h3>Winter Trekking Season Begins</h3>
+                        <p>We are excited to announce the launch of our special winter trekking packages. Experience the serene beauty of snow-covered peaks and pristine landscapes. Limited slots available for this exclusive season.</p>
+                        <button class="btn-secondary">Read More</button>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=600&h=400&fit=crop" alt="Event" class="event-img">
+                    <div class="event-content">
+                        <p class="event-date">November 25, 2024</p>
+                        <h3>Sustainable Tourism Initiative Launched</h3>
+                        <p>Mountain Trek proudly announces our new sustainability program focused on eco-friendly practices and supporting local communities. Join us in making a positive impact while exploring the mountains.</p>
+                        <button class="btn-secondary">Read More</button>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=600&h=400&fit=crop" alt="Event" class="event-img">
+                    <div class="event-content">
+                        <p class="event-date">November 15, 2024</p>
+                        <h3>New Base Camp Facilities Opened</h3>
+                        <p>We have upgraded our base camp facilities with modern amenities to enhance your trekking experience. Enjoy improved comfort and safety standards on your next adventure with us.</p>
+                        <button class="btn-secondary">Read More</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Help Section -->
+        <section class="help-section">
+            <div class="container">
+                <div class="help-content">
+                    <div class="help-text">
+                        <h2>Need Help Planning Your Trek?</h2>
+                        <p>Our expert team is here to assist you with personalized itineraries, travel advice, and all the information you need for a successful adventure. Contact us today and let's start planning your dream trek together.</p>
+                        <button class="btn-secondary">Contact Us Now</button>
+                    </div>
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1484788984921-03950022c9ef?w=800&h=600&fit=crop" alt="Planning" class="help-image">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Accreditation Section -->
+        <section class="accreditation">
+            <div class="container">
+                <h2 class="section-title">Our Accreditations & Partners</h2>
+                <p class="section-subtitle">Certified and trusted by leading organizations</p>
+                <div class="logos-grid">
+                    <div class="logo-box">
+                        <img src="https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?w=300&h=150&fit=crop" alt="Partner Logo">
+                    </div>
+                    <div class="logo-box">
+                        <img src="https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?w=300&h=150&fit=crop" alt="Certification">
+                    </div>
+                    <div class="logo-box">
+                        <img src="https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?w=300&h=150&fit=crop" alt="Association">
+                    </div>
+                    <div class="logo-box">
+                        <img src="https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?w=300&h=150&fit=crop" alt="Award">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-top">
+                <div>
+                    <div class="footer-logo">Mountain Trek</div>
+                    <p class="footer-text">Your trusted partner for unforgettable mountain adventures. We are committed to providing safe, sustainable, and authentic trekking experiences that create lifelong memories.</p>
+                    <div class="footer-contact">
+                        <p><strong>Phone:</strong> +977 1234567890</p>
+                        <p><strong>Email:</strong> info@mountaintrek.com</p>
+                        <p><strong>Address:</strong> Thamel, Kathmandu, Nepal</p>
+                    </div>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">f</a>
+                        <a href="#" class="social-icon">t</a>
+                        <a href="#" class="social-icon">i</a>
+                        <a href="#" class="social-icon">y</a>
+                    </div>
+                </div>
+                <div>
+                    <h3>About TIMS</h3>
+                    <p class="footer-text">The Trekkers' Information Management System (TIMS) is a mandatory permit system designed to enhance trekker safety and security. We ensure all our clients are properly registered and equipped with necessary permits for their treks.</p>
+                    <button class="btn-secondary">Read More</button>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#packages">Packages</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#trips">Trips</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#terms">Terms & Conditions</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 Mountain Trek Agency. All rights reserved.</p>
+                    <p>Developed by WebCreative Studios</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Form Submission Handler
+        document.querySelector('.booking-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your booking request! We will contact you shortly.');
+            e.target.reset();
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
